@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grant Mickle | Software Engineer</title>
+  <meta name="description" content="Grant Mickle, software engineer at Q90. Data migrations, Shopify app development, AI-assisted workflows, and Minecraft data packs.">
+  <meta property="og:title" content="Grant Mickle | Software Engineer">
+  <meta property="og:description" content="Data migrations, Shopify apps, AI-assisted development, and Minecraft data packs.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta name="theme-color" content="#0c1f2e">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <!-- Set the saved theme before first paint so the page never flashes the wrong colors. -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) { /* Storage blocked: fall back to the system setting. */ }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Site header ===== -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Grant Mickle, back to top">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>Grant Mickle</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-list">
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme">
+        <!-- Icon is swapped by CSS depending on the active theme. -->
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero: intro text plus the playable controller from the logo ===== -->
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <h1 id="hero-name">Grant Mickle</h1>
+        <p class="hero-role" id="hero-role"></p>
+        <p class="hero-intro" id="hero-intro"></p>
+        <ul class="hero-links" id="hero-links"></ul>
+      </div>
+
+      <figure class="console-wrap">
+        <div class="console">
+          <!--
+            The logo, redrawn inline so its buttons can be links.
+            Original artwork: assets/logo.svg (viewBox 0 0 430.2 430.2).
+          -->
+          <svg viewBox="0 0 430.2 430.2" role="group" aria-label="Controller from my logo. Each button jumps to a section.">
+            <rect class="c-body" width="430.2" height="430.2" rx="56"/>
+            <path class="c-screen" d="M136.08,77.7h158.03c2.88,0,5.22,2.34,5.22,5.22v101.84c0,10.8-8.77,19.57-19.57,19.57h-143.69c-2.88,0-5.22-2.34-5.22-5.22v-116.18c0-2.88,2.34-5.22,5.22-5.22Z"/>
+
+            <!-- D-pad (yellow) -->
+            <a class="c-btn" href="#experience" data-target="experience" aria-label="D-pad: go to Experience">
+              <path class="c-yellow" d="M195.96,259.84v14.69c0,1.87-1.54,3.39-3.41,3.39h-18.4v18.42c0,1.87-1.54,3.39-3.41,3.39h-14.69c-1.87,0-3.39-1.52-3.39-3.39v-18.42h-18.42c-1.87,0-3.39-1.52-3.39-3.39v-14.69c0-1.87,1.52-3.41,3.39-3.41h18.42v-18.4c0-1.87,1.52-3.41,3.39-3.41h14.69c1.87,0,3.41,1.54,3.41,3.41v18.4h18.4c1.87,0,3.41,1.54,3.41,3.41Z"/>
+            </a>
+            <!-- A button (green) -->
+            <a class="c-btn" href="#projects" data-target="projects" aria-label="A button: go to Projects">
+              <circle class="c-green" cx="279.29" cy="251.15" r="16.52"/>
+            </a>
+            <!-- B button (pink) -->
+            <a class="c-btn" href="#skills" data-target="skills" aria-label="B button: go to Skills">
+              <circle class="c-pink" cx="236.58" cy="283.2" r="16.52"/>
+            </a>
+            <!-- Select and Start (cyan) -->
+            <a class="c-btn" href="#education" data-target="education" aria-label="Select: go to Education">
+              <rect class="c-cyan" x="174.02" y="336.66" width="31.3" height="11.62" rx="5.81" transform="translate(-128.83 114.84) rotate(-25.47)"/>
+            </a>
+            <a class="c-btn" href="#contact" data-target="contact" aria-label="Start: go to Contact">
+              <rect class="c-cyan" x="223" y="336.04" width="31.3" height="11.62" rx="5.81" transform="translate(-123.81 135.84) rotate(-25.47)"/>
+            </a>
+          </svg>
+          <!-- Text layer sitting exactly over the screen area of the SVG. -->
+          <div class="console-screen" aria-hidden="true"><pre id="screen-text"></pre></div>
+        </div>
+        <figcaption>The buttons work. Hover one to see where it goes.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Skills: doubles as the filter for Experience and Projects ===== -->
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 id="skills-title">Skills</h2>
+        <p class="section-note">Pick a skill to highlight the work where I used it.</p>
+      </div>
+      <div class="skill-groups" id="skill-groups"></div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title">Experience</h2>
+        <button class="text-button" type="button" id="toggle-all">Expand all</button>
+      </div>
+      <div id="experience-list"></div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-note" id="modrinth-total"></p>
+      </div>
+      <div class="project-list" id="project-list"></div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section class="section wrap" id="education" aria-labelledby="education-title">
+      <div class="section-head">
+        <h2 id="education-title">Education</h2>
+      </div>
+      <div id="education-list"></div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>The fastest way to reach me is email or LinkedIn.</p>
+      <div class="contact-actions" id="contact-actions"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Built with plain HTML, CSS, and JavaScript. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <!-- Floating bar shown while a skill filter is active. -->
+  <div class="filter-bar" id="filter-bar" hidden>
+    <span id="filter-label"></span>
+    <button type="button" id="filter-clear">Clear filter</button>
+  </div>
+
+  <!-- Polite live region for screen-reader announcements (copy confirmations, filters). -->
+  <div class="visually-hidden" aria-live="polite" id="announcer"></div>
+
+  <noscript>
+    <p class="wrap">This site needs JavaScript to show its content. You can find me on
+      <a href="https://www.linkedin.com/in/grant-mickle-097486212/">LinkedIn</a>.</p>
+  </noscript>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
