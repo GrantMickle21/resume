@@ -305,7 +305,9 @@ nav { margin-left: auto; }
 }
 
 /* ---------- Projects ---------- */
-.project-list { display: grid; gap: 20px; }
+.project-list { display: grid; gap: 48px; }
+.group-title { font-size: 1.3rem; font-weight: 700; color: var(--muted); margin-bottom: 16px; }
+.project-cards { display: grid; gap: 20px; }
 .project {
   display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px;
   padding: 28px; border-radius: var(--radius-lg);
@@ -319,25 +321,29 @@ nav { margin-left: auto; }
 .project-icon.glyph { display: grid; place-items: center; background: var(--accent); }
 .project-icon.glyph svg { width: 52px; height: 52px; fill: var(--navy); }
 .project-where { color: var(--accent-ink); font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
-.project h3 { font-size: 1.45rem; font-weight: 800; }
+.project.no-icon { grid-template-columns: minmax(0, 1fr); }
+.project-title { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 .project p.desc { margin-top: 10px; max-width: 44em; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-weight: 600; }
 .downloads { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
 
-/* The spawn-filter project spans wider and shows its nine packs as a grid. */
-.pack-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
-  list-style: none; margin: 18px 0 0; padding: 0;
+/* Packs inside the combined data-pack card: one row each, separated by rules. */
+.pack-list { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.pack {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px;
+  padding-block: 18px; border-bottom: 1px solid var(--line);
 }
-.pack-grid a {
-  display: flex; align-items: center; gap: 10px; padding: 8px;
-  border-radius: 12px; border: 1px solid var(--line); background: var(--bg);
-  color: var(--text); text-decoration: none;
+.pack-icon { width: 56px; height: 56px; border-radius: 12px; image-rendering: pixelated; background: var(--surface-2); }
+.pack-title { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.pack-dl { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+.pack-desc { margin-top: 6px; max-width: 44em; }
+.pack-links { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 10px 0 0; padding: 0; }
+.pack-links a {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 500;
 }
-.pack-grid a:hover { border-color: var(--accent); }
-.pack-grid img { width: 40px; height: 40px; border-radius: 8px; image-rendering: pixelated; flex: none; }
-.pack-grid .pack-name { font-weight: 600; font-size: 0.9rem; line-height: 1.25; }
-.pack-grid .pack-dl { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+.pack-links a:hover { border-color: var(--accent); }
 
 /* ---------- Education ---------- */
 .edu { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 40px; }

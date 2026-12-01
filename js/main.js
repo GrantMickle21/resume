@@ -139,59 +139,80 @@
     return `${Number(n).toLocaleString("en-US")} downloads`;
   }
 
-  function renderProjects() {
-    $("#project-list").innerHTML = data.projects
-      .map((proj) => {
-        const skillsAttr = esc(proj.skills.join("|"));
-        let icon;
-        if (proj.icon) {
-          icon = `<img class="project-icon" src="${esc(proj.icon)}" alt="" width="96" height="96" loading="lazy">`;
-        } else {
-          icon = `<div class="project-icon glyph" aria-hidden="true">${proj.kind === "channel" ? glyphs.play : glyphs.bag}</div>`;
-        }
-
-        // Live download counts are filled in later by loadModrinthCounts().
-        const downloads = proj.modrinthSlugs
-          ? `<p class="downloads" data-modrinth="${esc(proj.modrinthSlugs.join(","))}">${formatDownloads(proj.fallbackDownloads)}</p>`
-          : "";
-
-        let packs = "";
-        if (proj.kind === "packGrid") {
-          const totalFallback = proj.packs.reduce((sum, pk) => sum + pk.fallbackDownloads, 0);
-          icon = `<img class="project-icon" src="${esc(proj.packs[0].icon)}" alt="" width="96" height="96" loading="lazy">`;
-          packs = `
-            <p class="downloads" data-modrinth="${esc(proj.packs.map((pk) => pk.modrinthSlug).join(","))}">${formatDownloads(totalFallback)} across all nine</p>
-            <ul class="pack-grid">
-              ${proj.packs
-                .map((pk) => `
-                  <li><a href="https://modrinth.com/project/${esc(pk.modrinthSlug)}" target="_blank" rel="noopener">
-                    <img src="${esc(pk.icon)}" alt="" width="40" height="40" loading="lazy">
-                    <span class="pack-name">${esc(pk.label)}
-                      <span class="pack-dl" data-modrinth="${esc(pk.modrinthSlug)}">${formatDownloads(pk.fallbackDownloads)}</span>
-                    </span>
-                  </a></li>`)
-                .join("")}
-            </ul>`;
-        }
-
-        const links = [];
-        if (proj.linkLabel) links.push(`<a href="${esc(proj.url)}" target="_blank" rel="noopener">${esc(proj.linkLabel)}</a>`);
-        if (proj.secondaryUrl) links.push(`<a href="${esc(proj.secondaryUrl)}" target="_blank" rel="noopener">${esc(proj.secondaryLabel)}</a>`);
-
+  /**
+   * The list of packs inside a "packCollection" card. Each pack gets its icon,
+   * a live download count, a description, and one link per Modrinth project.
+   */
+  function packList(packs) {
+    const items = packs
+      .map((pk) => {
+        const slugs = pk.links.map((l) => l.slug);
+        const links = pk.links
+          .map((l) => `<li><a href="https://modrinth.com/project/${esc(l.slug)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`)
+          .join("");
         return `
-          <article class="project filterable" data-color="${esc(proj.color)}" data-skills="${skillsAttr}">
-            ${icon}
+          <li class="pack">
+            <img class="pack-icon" src="${esc(pk.icon)}" alt="" width="56" height="56" loading="lazy">
             <div>
-              <p class="project-where">${esc(proj.where)}</p>
-              <h3>${esc(proj.title)}</h3>
-              <p class="desc">${esc(proj.description)}</p>
-              ${downloads}
-              ${packs}
-              ${links.length ? `<p class="project-links">${links.join("")}</p>` : ""}
-              ${tagList(proj.skills)}
+              <h5 class="pack-title">${esc(pk.title)}</h5>
+              <p class="pack-dl" data-modrinth="${esc(slugs.join(","))}">${formatDownloads(pk.fallbackDownloads)}</p>
+              <p class="pack-desc">${esc(pk.description)}</p>
+              <ul class="pack-links" aria-label="${esc(pk.title)} on Modrinth">${links}</ul>
             </div>
-          </article>`;
+          </li>`;
       })
+      .join("");
+    return `<ul class="pack-list">${items}</ul>`;
+  }
+
+  /** One project card. Every kind shares this layout; a pack collection adds its pack list. */
+  function projectCard(proj) {
+    const isCollection = proj.kind === "packCollection";
+
+    // Collections show an icon per pack instead of one for the whole card.
+    let icon = "";
+    if (proj.icon) {
+      icon = `<img class="project-icon" src="${esc(proj.icon)}" alt="" width="96" height="96" loading="lazy">`;
+    } else if (!isCollection) {
+      icon = `<div class="project-icon glyph" aria-hidden="true">${proj.kind === "channel" ? glyphs.play : glyphs.bag}</div>`;
+    }
+
+    // Combined live download count for every pack in the collection.
+    let downloads = "";
+    if (isCollection) {
+      const allSlugs = proj.packs.flatMap((pk) => pk.links.map((l) => l.slug));
+      const totalFallback = proj.packs.reduce((sum, pk) => sum + pk.fallbackDownloads, 0);
+      const suffix = ` across ${allSlugs.length} Modrinth projects`;
+      downloads = `<p class="downloads" data-modrinth="${esc(allSlugs.join(","))}" data-suffix="${esc(suffix)}">${formatDownloads(totalFallback)}${esc(suffix)}</p>`;
+    }
+
+    const link = proj.linkLabel
+      ? `<p class="project-links"><a href="${esc(proj.url)}" target="_blank" rel="noopener">${esc(proj.linkLabel)}</a></p>`
+      : "";
+
+    return `
+      <article class="project filterable${icon ? "" : " no-icon"}" data-color="${esc(proj.color)}" data-skills="${esc(proj.skills.join("|"))}">
+        ${icon}
+        <div>
+          <p class="project-where">${esc(proj.where)}</p>
+          <h4 class="project-title">${esc(proj.title)}</h4>
+          <p class="desc">${esc(proj.description)}</p>
+          ${downloads}
+          ${isCollection ? packList(proj.packs) : ""}
+          ${link}
+          ${tagList(proj.skills)}
+        </div>
+      </article>`;
+  }
+
+  /** Projects are grouped (professional, passion), each group under its own subheading. */
+  function renderProjects() {
+    $("#project-list").innerHTML = data.projectGroups
+      .map((group) => `
+        <div class="project-group">
+          <h3 class="group-title">${esc(group.title)}</h3>
+          <div class="project-cards">${group.projects.map(projectCard).join("")}</div>
+        </div>`)
       .join("");
   }
 
@@ -362,31 +383,20 @@
 
   /** 5. Live Modrinth download counts. Fallback numbers from content.js stay if the request fails. */
   async function loadModrinthCounts() {
-    const totalEl = $("#modrinth-total");
-    // Fallback total = every fallback number in content.js.
-    let fallbackTotal = 0;
-    data.projects.forEach((p) => {
-      if (p.packs) p.packs.forEach((pk) => { fallbackTotal += pk.fallbackDownloads; });
-      if (p.fallbackDownloads) fallbackTotal += p.fallbackDownloads;
-    });
-    totalEl.textContent = `My Modrinth projects have ${fallbackTotal.toLocaleString("en-US")}+ downloads.`;
-
     try {
       const res = await fetch("https://api.modrinth.com/v2/user/TacoSocks21/projects");
       if (!res.ok) return;
       const projects = await res.json();
       const bySlug = {};
-      let total = 0;
-      projects.forEach((p) => { bySlug[p.slug] = p.downloads; total += p.downloads; });
+      projects.forEach((p) => { bySlug[p.slug] = p.downloads; });
 
+      // Every element with data-modrinth shows the summed downloads of the slugs it lists.
       document.querySelectorAll("[data-modrinth]").forEach((el) => {
         const slugs = el.dataset.modrinth.split(",");
         if (!slugs.every((s) => s in bySlug)) return; // keep fallback if any slug is missing
         const sum = slugs.reduce((acc, s) => acc + bySlug[s], 0);
-        const suffix = el.textContent.includes("across all nine") ? " across all nine" : "";
-        el.textContent = formatDownloads(sum) + suffix;
+        el.textContent = formatDownloads(sum) + (el.dataset.suffix || "");
       });
-      totalEl.textContent = `My Modrinth projects have ${total.toLocaleString("en-US")} downloads, live from Modrinth.`;
     } catch (e) {
       // Offline or blocked: the fallback numbers already on the page are fine.
     }
